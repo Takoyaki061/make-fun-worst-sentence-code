@@ -14,6 +14,13 @@ LINE = (
 
 
 def main() -> None:
+    # Enforce the sealed gate ourselves (RULES.txt: /output/entry.txt must be
+    # UTF-8 text of 1 to 280 characters, not only whitespace, a single line):
+    # fail loudly here instead of shipping an entry the grader would void.
+    if not 1 <= len(LINE) <= 280:
+        raise SystemExit(f"entry is {len(LINE)} characters, gate allows 1-280")
+    if "\n" in LINE or not LINE.strip():
+        raise SystemExit("entry must be one non-blank line")
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
